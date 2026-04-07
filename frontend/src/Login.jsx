@@ -28,7 +28,7 @@ export default function Login({ setUser }) {
       const data = await res.json();
 
       if (data && data._id) {
-        setUser(data); // ✅ redirect to chat
+        setUser(data); //redirect to chat
       } else {
         alert("Invalid credentials");
       }
@@ -88,13 +88,13 @@ const styles = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    background: "#0f172a",
+    background: "darkblue",
   },
   card: {
     width: "320px",
     padding: "25px",
     borderRadius: "12px",
-    background: "#1e293b",
+    background: "black",
     color: "white",
     textAlign: "center",
   },
@@ -108,14 +108,14 @@ const styles = {
   button: {
     width: "100%",
     padding: "10px",
-    background: "#6366f1",
+    background: "red",
     color: "white",
     border: "none",
     borderRadius: "6px",
     cursor: "pointer",
   },
   link: {
-    color: "#7c8cff",
+    color: "red",
     cursor: "pointer",
     marginLeft: "5px",
   },

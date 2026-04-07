@@ -14,7 +14,7 @@ router.get("/users", protectRoute, getUsersForSidebar);
 // messages
 router.get("/:id", protectRoute, getMessages);
 
-// ✅ FIXED HERE
+
 router.post("/:id", protectRoute, sendMessage);
 
 export default router;

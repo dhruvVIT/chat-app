@@ -3,13 +3,13 @@ import Message from "../models/message-model.js";
 import { getReceiverSocketId, io } from "../lib/socket.js";
 
 
-// 🔹 Get users for sidebar
+//Get users for sidebar
 export const getUsersForSidebar = async (req, res) => {
   try {
     const loggedInUserId = req.user._id;
 
     const users = await User.find({
-      _id: { $ne: loggedInUserId }, // ✅ exclude yourself
+      _id: { $ne: loggedInUserId }, // exclude yourself
     }).select("-password");
 
     res.status(200).json(users);

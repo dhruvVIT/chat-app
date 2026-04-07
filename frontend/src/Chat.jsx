@@ -8,11 +8,9 @@ export default function Chat({ user }) {
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState("");
 
-  // 🔹 INIT
   useEffect(() => {
     connectSocket(user._id);
     fetchUsers();
-
     const socket = getSocket();
 
     socket.on("getOnlineUsers", setOnlineUsers);
@@ -24,7 +22,7 @@ export default function Chat({ user }) {
     return () => socket.disconnect();
   }, []);
 
-  // 🔹 FETCH USERS
+  
   const fetchUsers = async () => {
     const res = await fetch("http://localhost:5001/api/users", {
       credentials: "include",
@@ -33,7 +31,7 @@ export default function Chat({ user }) {
     setUsers(data);
   };
 
-  // 🔹 FETCH MESSAGES
+  
   const fetchMessages = async (id) => {
     const res = await fetch(
       `http://localhost:5001/api/messages/${id}`,
@@ -43,13 +41,13 @@ export default function Chat({ user }) {
     setMessages(data);
   };
 
-  // 🔹 SELECT USER (IMPORTANT FIX)
+  
   const handleSelectUser = (u) => {
-    setSelectedUser(u);          // ✅ NEVER CHANGE THIS ELSEWHERE
+    setSelectedUser(u);          
     fetchMessages(u._id);
   };
 
-  // 🔹 SEND MESSAGE
+  //SEND MESSAGE
   const sendMessage = async () => {
     if (!text || !selectedUser) return;
 
@@ -66,7 +64,7 @@ export default function Chat({ user }) {
 
       const newMsg = await res.json();
 
-      // ✅ show instantly
+      // show instantly
       setMessages((prev) => [...prev, newMsg]);
 
       setText("");
@@ -78,7 +76,7 @@ export default function Chat({ user }) {
   return (
     <div style={styles.container}>
       
-      {/* NAVBAR */}
+      
       <div style={styles.navbar}>
         <h2>💬 Chatcraft</h2>
         <button onClick={() => window.location.reload()}>Logout</button>
@@ -86,7 +84,7 @@ export default function Chat({ user }) {
 
       <div style={styles.main}>
         
-        {/* SIDEBAR */}
+        
         <div style={styles.sidebar}>
           <h3>Contacts</h3>
 
@@ -121,17 +119,17 @@ export default function Chat({ user }) {
           ))}
         </div>
 
-        {/* CHAT AREA */}
+        
         <div style={styles.chatArea}>
           {selectedUser ? (
             <>
-              {/* HEADER */}
+              
               <h3>
                 Chat with{" "}
                 {selectedUser.fullName || selectedUser.name}
               </h3>
 
-              {/* MESSAGES */}
+              
               <div style={styles.messages}>
                 {messages.map((m) => {
                   const isMine =
@@ -166,7 +164,6 @@ export default function Chat({ user }) {
                 })}
               </div>
 
-              {/* INPUT */}
               <div style={styles.inputBox}>
                 <input
                   value={text}
@@ -189,6 +186,7 @@ export default function Chat({ user }) {
   );
 }
 
+              
 const styles = {
   container: {
     height: "100vh",

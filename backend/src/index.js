@@ -15,7 +15,7 @@ dotenv.config();
 const PORT = process.env.PORT;
 const __dirname = path.resolve();
 
-// ✅ middleware FIRST
+
 app.use(express.json());
 app.use(cookieParser());
 
@@ -28,12 +28,14 @@ app.use(
 
 app.options("*", cors());
 
-// ✅ routes AFTER middleware
+
 app.use("/api/auth", authRoutes);
+
 app.use("/api/messages", messageRoutes);
+
 app.use("/api/users", userRoutes);
 
-// production
+
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(__dirname, "../frontend/dist")));
 
@@ -42,7 +44,6 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-// server
 server.listen(PORT, () => {
   console.log("server is running on PORT:" + PORT);
   connectDB();
