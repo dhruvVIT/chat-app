@@ -17,7 +17,7 @@ export const protectRoute = async (req, res, next) => {
       return res.status(401).json({ error: "User not found" });
     }
 
-    req.user = user; // ✅ VERY IMPORTANT
+    req.user = user; /////
 
     next();
   } catch (error) {

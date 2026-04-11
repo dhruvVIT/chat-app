@@ -1,16 +1,152 @@
-# React + Vite
+# Real-Time Chat Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack real-time chat application built using React, Node.js, Express, MongoDB, and Socket.IO.
+This application supports user authentication, real-time messaging, and online/offline user tracking.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* User Authentication (Login / Signup with JWT)
+* Real-time messaging using Socket.IO
+* Online / Offline user status
+* Chat history stored in MongoDB
+* Instant message updates without refresh
+* Secure authentication using cookies
+* Clean and responsive UI using React
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+
+* React (useState, useEffect)
+* JSX
+* Fetch API
+* Socket.IO Client
+
+### Backend
+
+* Node.js
+* Express.js
+* MongoDB with Mongoose
+* Socket.IO
+* JWT Authentication
+* Cookie-parser
+* CORS
+
+---
+
+## Project Structure
+
+* chat-app/
+
+  * backend/
+
+    * controllers/
+    * models/
+    * routes/
+    * middleware/
+    * socket/
+    * server.js
+    * .env
+  * frontend/
+
+    * src/
+
+      * components/
+
+        * Login.jsx
+        * Chat.jsx
+      * App.jsx
+      * main.jsx
+    * package.json
+  * README.md
+
+---
+
+## How It Works
+
+### Authentication
+
+* User logs in or signs up
+* Backend generates JWT
+* JWT is stored in cookies
+* Protected routes verify the user using middleware
+
+---
+
+### Messaging Flow
+
+1. User sends a message using REST API (`POST /api/messages/:id`)
+2. Backend stores the message in MongoDB
+3. Backend emits the message using Socket.IO
+4. Receiver gets the message instantly using socket events
+
+---
+
+### Online Users
+
+* When a user connects, the socket sends the userId
+* Backend stores userId and socketId mapping
+* Backend emits the list of online users
+* Frontend updates UI dynamically
+
+---
+
+## API Endpoints
+
+### Authentication
+
+* POST /api/auth/signup
+* POST /api/auth/login
+
+### Users
+
+* GET /api/users
+
+### Messages
+
+* GET /api/messages/
+* POST /api/messages/
+
+---
+
+## Socket Events
+
+### Backend to Frontend
+
+* getOnlineUsers
+* newMessage
+
+---
+
+## Security
+
+* JWT stored in HTTP-only cookies
+* Protected routes using middleware
+* CORS configured for frontend-backend communication
+
+---
+
+## Key Concepts Used
+
+* REST APIs
+* Real-time communication using WebSockets
+* State management in React
+* Authentication using JWT
+* Modular backend structure
+
+---
+
+## Authors
+
+Dhruv Acharya
+Garvit Aneja
+
+---
+
+
+
+

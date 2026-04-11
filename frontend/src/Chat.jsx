@@ -95,7 +95,7 @@ export default function Chat({ user }) {
               style={{
                 ...styles.user,
                 background:
-                  selectedUser?._id === u._id ? "#1f2937" : "transparent",
+                  selectedUser?._id === u._id ? "green" : "transparent",
               }}
             >
               <div style={styles.avatar}></div>
@@ -150,8 +150,8 @@ export default function Chat({ user }) {
                       <div
                         style={{
                           background: isMine
-                            ? "#4f46e5"
-                            : "#374151",
+                            ? "green"
+                            : "grey",
                           padding: "10px",
                           borderRadius: "12px",
                           maxWidth: "60%",
