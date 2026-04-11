@@ -142,8 +142,8 @@ This application supports user authentication, real-time messaging, and online/o
 
 ## Authors
 
-Dhruv Acharya
-Garvit Aneja
+Dhruv Acharya 24BCE2606
+Garvit Aneja 24BKT0001
 
 ---
 
